@@ -1,0 +1,75 @@
+\begin{abstract}
+We study the mutual information between the two halves of a finite quantum spin system on $\{1,\dots,L\}^d$ in thermal equilibrium, when the pair interactions are bounded by $J\,\mathrm{dist}(x,y)^{-\alpha}$. No spectral gap, clustering, symmetry or sign condition is assumed. We prove that in dimensions $d=1,2,3$ the area law $I=O(L^{d-1})$ holds for every such system if $\alpha>2$, $5/2$, $3$ respectively, and that at and below these exponents it fails for suitable systems, with one fixed large coupling strength. At the threshold the worst case is of order $L^{d-1}\log L$. In $d=2$ and $2\le\alpha<5/2$ the worst case is of order $L^{(8-2\alpha)/3}$. If the interaction norms meeting each site are also uniformly bounded, the threshold is $\min\{(d+3)/2,3\}$ in every dimension. The upper bounds come from a sequence of weak measurements, one dyadic length scale at a time, which records a small number of collective variables across the cut.
+\end{abstract}
+
+\section{The question and the result}\label{sec:intro}
+
+For short-range interactions the mutual information between two parts of a thermal state is bounded by a multiple of the size of the boundary at every temperature~\cite{WVHC}; see \cite{ECP} for area laws in general. The argument of~\cite{WVHC} compares the free energy of the state with that of the product of its marginals and bounds the difference by the norm of the interaction across the cut. Over all interactions on $\Z^d$ decaying with exponent $\alpha$, that norm is bounded by a multiple of the boundary only if $\alpha>d+1$. Kim, Kuwahara and Saito~\cite{KKS} showed that the area law is much more robust: if the connected correlations of any two observables of norm one at the sites $x$ and $y$ are bounded by a constant times $|x-y|^{-\alpha}$, it holds for $\alpha>(d+1)/2$~\cite[Theorem~1]{KKS}. They prove this clustering at high temperature for $\alpha>d$~\cite[Theorem~2]{KKS}; it is not a property of all thermal states. The question here is what survives when nothing is assumed about the state.
+
+We prove that in dimensions one, two and three the area law holds without any assumption on the state exactly when $\alpha$ exceeds $2$, $5/2$ and $3$ respectively. The statement is about the worst case: at and below the exponent there are Ising systems with a fixed large coupling strength for which the area law fails. In $d=1$ the exponent is the value $d+1$ given by the norm estimate. In $d=2,3$ it is below $d+1$ and above the value $(d+1)/2$ that suffices for clustered states. The new step in the upper bound is to replace the norm of all the couplings across the cut by a bound that counts, at each distance $r$, only $r^{d-1-\eta}$ collective variables per pair of boxes, where $\eta=(2\alpha-d-3)/3$:
+\[
+ I\le C\,g\,L^{d-1}+C\,L^{d-1}\sum_{r<L,\ r\ \text{dyadic}}r^{-\eta}.
+\]
+This holds for $d\ge2$ and $\eta>-1/2$ when $\alpha\ge d$, and under bounded site strength with $\eta=(\alpha-3)/3$ (Proposition~\ref{prop:main}). The lower bound comes from Ising systems in which boxes of aligned spins facing each other across the cut are coupled by a sign matrix, so that all their collective variables carry information.
+
+\subsection{Setting}\label{sec:setting}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.8\textwidth]{figures/fig_setting}
+\caption{Left: the square lattice cut into the halves $A$ and $B$, with a few of the interacting pairs across the cut. Right: the cubes of side $r$ along the cut, between which pairs at distance about $r$ run.}\label{fig:setting}
+\end{figure}
+
+\phantomsection\label{def:geometry}Let $L$ be even, $\Lambda=\{1,\dots,L\}^d$, $A=\{x\in\Lambda: x_1\le L/2\}$, $B=\Lambda\setminus A$, and write $b=L^{d-1}$ for the area of the cut (Figure~\ref{fig:setting}). Each site carries a copy of $\mathbb{C}^q$ with $q$ fixed, and $|x-y|=\max_i|x_i-y_i|$. \phantomsection\label{def:ham}The Hamiltonian is
+\[
+ H=\sum_{x\in\Lambda}h_x+\sum_{\{x,y\}\subset\Lambda}h_{xy},
+\]
+with $h_x$ Hermitian and acting on site $x$, $h_{xy}$ Hermitian and acting on the two sites $x,y$, and
+\begin{equation}\label{eq:decay}
+ \norm{h_x}\le J,\qquad \norm{h_{xy}}\le J\,|x-y|^{-\alpha},\qquad \alpha>0.
+\end{equation}
+\phantomsection\label{def:info}The inverse temperature is absorbed into $H$, and $\rho=e^{-H}/\tr e^{-H}$, where $\tr$ is the trace. With $S(\sigma)=-\tr\sigma\log\sigma$ the mutual information is
+\[
+ I=S(\rho_A)+S(\rho_B)-S(\rho).
+\]
+We write $g=\sup_x\bigl(\norm{h_x}+\sum_{y\ne x}\norm{h_{xy}}\bigr)$ for the largest interaction norm meeting one site. We say that a family of systems has \emph{bounded site strength} $J$ if \eqref{eq:decay} holds and $g\le J$. \phantomsection\label{def:const}The constants $C$, $c$, $C_0$, $C_1$ below, and those implied by $O(\cdot)$, depend only on $d,q,J,\alpha$, never on $L$.
+
+\subsection{Results}
+\begin{theorem}[Thresholds]\label{thm:thresholds}
+Let $d\in\{1,2,3\}$ and $\alpha_c=2,\ 5/2,\ 3$ respectively.
+\begin{enumerate}[label=(\roman*)]
+\item If $\alpha>\alpha_c$ then $I\le C\,b$ for all systems satisfying \eqref{eq:decay}.
+\item If $\alpha=\alpha_c$ then $I\le C\,b\log L$ for all such systems.
+\item There are $J$ and families satisfying \eqref{eq:decay} with $\alpha=\alpha_c$, hence also for every smaller $\alpha$, with $I\ge c\,b\log L$ along even $L\to\infty$. They are classical Ising systems with zero field.
+\end{enumerate}
+\end{theorem}
+
+In words: power-law tails weaker than these can never create more than a boundary's worth of correlation, classical or quantum, between the halves, whatever the temperature and the interaction, while at these exponents some systems create a factor $\log L$ more.
+
+\begin{theorem}[Bounded site strength]\label{thm:bounded}
+For every $d\ge1$, under bounded site strength, the statements of Theorem~\ref{thm:thresholds} hold with $\alpha_c=\min\{(d+3)/2,\,3\}$.
+\end{theorem}
+
+\begin{theorem}[Below the threshold in the plane]\label{thm:plane}
+Let $d=2$ and $2\le\alpha<5/2$. Every system satisfying \eqref{eq:decay} has $I\le C L^{(8-2\alpha)/3}$, and there are such families with $I\ge c\,L^{(8-2\alpha)/3}$.
+\end{theorem}
+
+For $d\ge4$ without a bound on the site strength the two sides do not meet: the area law holds for $\alpha>d$ and fails for $\alpha\le(d+3)/2$ (Remark~\ref{rem:highd}). We do not know the threshold there.
+
+\begin{remark}
+The lower bounds are statements about the worst case. They use one fixed coupling strength $J$, large enough to order small blocks of spins, so they concern low temperature. They do not contradict \cite{KKS}, whose clustering hypothesis these examples violate, or the high-temperature theory.
+\end{remark}
+
+Figure~\ref{fig:thresholds} compares the exponents. In $d=1$ the threshold $2$ is the one given by the interaction across the cut. In $d=2$ and $d=3$ the thresholds $5/2$ and $3$ lie strictly between the clustered value $(d+1)/2$ and the boundary-norm value $d+1$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.82\textwidth]{figures/fig_thresholds}
+\caption{Exponents for the area law as functions of the dimension. Boundary norm: $d+1$. Clustered states~\cite{KKS}: $(d+1)/2$. All states, this paper: $2$, $5/2$, $3$, and between $(d+3)/2$ and $d$ for $d\ge4$; with bounded site strength, $\min\{(d+3)/2,3\}$.}\label{fig:thresholds}
+\end{figure}
+
+\subsection{Why the exponent is $(d+3)/2$}\label{sec:heuristic}
+Group the pairs across the cut by their length, $r\le|x-y|<2r$, and cut both sides into cubes of side $r$. A pair of neighbouring cubes holds at most $n=r^d$ sites on each side and, up to a constant, there are at most $b/r^{d-1}$ such pairs. The coupling between two cubes is an $n\times n$ matrix whose Frobenius norm is at most a constant times $F=r^{d-\alpha}$. Only its largest $k$ singular values need to be followed: the rest changes the energy by at most a constant times $nF/\sqrt{k}$. Following $k$ collective variables costs about $k$ units of entropy. For classical Ising systems the same scale $(nF)^{2/3}$ appears as the error of the mean-field approximation to the free energy, which Jain, Koehler and Risteski bound by correlation rounding~\cite[Theorem~1.1]{JKR}. The two costs balance at $k=(nF)^{2/3}=r^{d-1-\eta}$ with
+\[
+ \eta=\frac{2\alpha-d-3}{3}.
+\]
+The total at scale $r$ is then $k\,b/r^{d-1}=b\,r^{-\eta}$. It is summable over dyadic $r$ if $\eta>0$, gives $\log L$ if $\eta=0$, and $L^{-\eta}$ if $\eta<0$. The work is to make ``following'' precise for noncommuting observables at all scales at once. The lower bound shows that nothing is lost: ordered blocks of $r$ spins act as single large spins, and an orthogonal coupling matrix between them carries one unit of information per collective variable.

@@ -1,0 +1,88 @@
+\section{Open problems}\label{sec:open}
+
+\textbf{1. The threshold for $d\ge4$.} With \eqref{eq:decay} alone the area law holds for $\alpha>d$ and fails for $\alpha\le(d+3)/2$. For $\alpha\le d$ the site strength $g$ may grow with $L$, and for $\alpha<d$ there is no uniform bound on the operator norm of the shell matrices or on the energy per site; the proof of the upper bound uses such bounds in Lemma~\ref{lem:predict} and in the estimate of the energy put in by the measurement. For classical Ising systems the measurement disturbs nothing, and the correlation rounding of~\cite{JKR} is a natural tool there.
+
+\textbf{2. Translation-invariant interactions.} Is there one translation-invariant interaction, the same for every $L$, that violates the area law for some $\alpha\le\alpha_c$? If the interaction may depend on $L$, the answer is yes at least for $\alpha<1/2$: put Ising bonds of strength $(L/2)^{-\alpha}$ between the sites $x$ and $x+(L/2)e_1$ and nowhere else. The $L^d/2$ pairs are independent and each has mutual information of order $L^{-2\alpha}$. The examples of Section~\ref{sec:lower} are built around one chosen plane, with sign matrices placed in mirror boxes.
+
+\textbf{3. Dependence on the temperature.} \phantomsection\label{def:temp}If $H$ is replaced by $\beta H$, how does the best constant in Theorem~\ref{thm:thresholds}(i) grow with $\beta$? The pointers of Section~\ref{sec:meas} are not adapted to $\beta$, and the disturbance estimate is used only to the first order in which it holds.
+
+\textbf{4. Fermions and bosons.} Do the same exponents hold for long-range hopping of fermions, or for unbounded local dimension? The measurement needs variables on one side that commute, are diagonal in a product basis and have bounded summands.
+
+\textbf{5. Ground states.} For gapped ground states with power-law interactions, what is the threshold for the area law? In one dimension see~\cite{KS}. The variational principle used here loses its force as the temperature tends to zero, since the constants depend on the size of $H$.
+
+\section*{Code availability}
+The scripts that produce the figures are available at \url{https://github.com/yspennstate/thermal-mutual-information-area-law}. The random samples in the figures (sign matrices, Gaussian matrices and spin configurations drawn from the stated Gibbs law) come from NumPy's default generator with seed~7. The research was organised in Math Brain~\cite{shmalo_math_brain_github} (\url{https://github.com/yspennstate/math-brain-public}), described in~\cite{shmalo_math_brain_zenodo} (\url{https://doi.org/10.5281/zenodo.24156239}).
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{shmalo_math_brain_github,shmalo_math_brain_zenodo} and the Brain framework~\cite{shmalo_brain_framework_github}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{shmalo_math_brain_github,shmalo_math_brain_zenodo} and the Brain framework~\cite{shmalo_brain_framework_github}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 26 December 2026, run on a remote research host) drafted the theorems and their proofs: the threshold statements, the measurement scheme for the upper bounds and the constructions for the lower bounds. A Claude agent (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, running in Claude Code, 26 December 2026) checked the proofs step by step, compared the cited renormalization inequality with its source, searched for earlier work, rewrote parts of the lower-bound arguments, prepared the figures and the computations in them, and wrote the manuscript and the notation table. A second Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort), started in a fresh session on a frozen copy of the manuscript, refereed that copy, and a further Claude agent checked the points of its report against the sources; the count of cube pairs used in the upper bound, the entropy inequality for the pointer and the example in the second open problem follow that report. The mathematics rests on the variational argument of Wolf, Verstraete, Hastings and Cirac~\cite{WVHC}, the random-cluster representation of Fortuin and Kasteleyn~\cite{FK,Grimmett} and the renormalization inequality of Duminil-Copin, Garban and Tassion~\cite{DGT}; the problem of the threshold without clustering is set by the work of Kim, Kuwahara and Saito~\cite{KKS}. The measurement argument, the two families of examples and the resulting exponents are the new content of the paper. The computations behind the figures were run in Python with NumPy, SciPy and Matplotlib; they illustrate the statements and are no part of any proof. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{DGT}
+H.~Duminil-Copin, C.~Garban, and V.~Tassion,
+\emph{Long-range models in 1D revisited},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{60} (2024), \href{https://doi.org/10.1214/22-AIHP1355}{doi:10.1214/22-AIHP1355}; \href{https://arxiv.org/abs/2011.04642}{arXiv:2011.04642}. Lemma numbers refer to the arXiv version.
+
+\bibitem{ECP}
+J.~Eisert, M.~Cramer, and M.~B. Plenio,
+\emph{Area laws for the entanglement entropy},
+Rev. Mod. Phys. \textbf{82} (2010), 277--306, \href{https://arxiv.org/abs/0808.3773}{arXiv:0808.3773}.
+
+\bibitem{FK}
+C.~M. Fortuin and P.~W. Kasteleyn,
+\emph{On the random-cluster model. I. Introduction and relation to other models},
+Physica \textbf{57} (1972), 536--564, \href{https://doi.org/10.1016/0031-8914(72)90045-6}{doi:10.1016/0031-8914(72)90045-6}.
+
+\bibitem{Grimmett}
+G.~Grimmett,
+\emph{The Random-Cluster Model},
+Grundlehren der mathematischen Wissenschaften 333, Springer, 2006, \href{https://doi.org/10.1007/978-3-540-32891-9}{doi:10.1007/978-3-540-32891-9}.
+
+\bibitem{JKR}
+V.~Jain, F.~Koehler, and A.~Risteski,
+\emph{Mean-field approximation, convex hierarchies, and the optimality of correlation rounding: a unified perspective},
+in: Proceedings of the 51st Annual ACM SIGACT Symposium on Theory of Computing, 2019, 1226--1236, \href{https://doi.org/10.1145/3313276.3316299}{doi:10.1145/3313276.3316299}; \href{https://arxiv.org/abs/1808.07226}{arXiv:1808.07226}.
+
+\bibitem{KKS}
+D.~Kim, T.~Kuwahara, and K.~Saito,
+\emph{Thermal area law in long-range interacting systems},
+Phys. Rev. Lett. \textbf{134} (2025), 020402, \href{https://arxiv.org/abs/2404.04172}{arXiv:2404.04172}. Erratum: \textbf{135} (2025), 079901, \href{https://doi.org/10.1103/3dm5-5kqc}{doi:10.1103/3dm5-5kqc}. Theorem numbers refer to arXiv version~3.
+
+\bibitem{KS}
+T.~Kuwahara and K.~Saito,
+\emph{Area law of non-critical ground states in 1D long-range interacting systems},
+Nat. Commun. \textbf{11} (2020), 4478, \href{https://arxiv.org/abs/1908.11547}{arXiv:1908.11547}.
+
+\bibitem{WVHC}
+M.~M. Wolf, F.~Verstraete, M.~B. Hastings, and J.~I. Cirac,
+\emph{Area laws in quantum systems: mutual information and correlations},
+Phys. Rev. Lett. \textbf{100} (2008), 070502, \href{https://arxiv.org/abs/0704.3906}{arXiv:0704.3906}.
+
+\bibitem{shmalo_math_brain_github}
+Y.~Shmalo,
+\emph{Math Brain: description of the method},
+2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{shmalo_math_brain_zenodo}
+Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+November 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{shmalo_brain_framework_github}
+Y.~Shmalo,
+\emph{Brain Framework: description of the method},
+2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\input{sec_notation}

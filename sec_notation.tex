@@ -1,0 +1,77 @@
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\addcontentsline{toc}{section}{Table of notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$d$, $L$ & dimension; side of the cube, even & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:geometry]{Def., p.~\pageref*{def:geometry}} \\
+$\Lambda$, $A$, $B$ & the cube and its two halves across the plane $x_1=L/2$ & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:geometry]{Def., p.~\pageref*{def:geometry}} \\
+$b=L^{d-1}$ & area of the cut & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:geometry]{Def., p.~\pageref*{def:geometry}} \\
+$q$ & number of states of one site & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:geometry]{Def., p.~\pageref*{def:geometry}} \\
+$|x-y|$ & maximum norm distance $\max_i|x_i-y_i|$ & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:geometry]{Def., p.~\pageref*{def:geometry}} \\
+$H$, $h_x$, $h_{xy}$ & Hamiltonian, one-site and two-site terms & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:ham]{Def., p.~\pageref*{def:ham}} \\
+$J$, $\alpha$ & strength and decay exponent of the interaction & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[eq:decay]{Eq., p.~\pageref*{eq:decay}} \\
+$\rho$, $\rho_A$, $\rho_B$ & thermal state $e^{-H}/\tr e^{-H}$ and its marginals & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:info]{Def., p.~\pageref*{def:info}} \\
+$S(\sigma)$, $I$ & entropy; mutual information between $A$ and $B$ & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:info]{Def., p.~\pageref*{def:info}} \\
+$g$ & largest sum of interaction norms meeting one site & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:info]{Def., p.~\pageref*{def:info}} \\
+$\alpha_c$ & threshold exponent & \hyperref[sec:intro]{Sec.~\ref*{sec:intro}} & \hyperref[thm:thresholds]{Thm., p.~\pageref*{thm:thresholds}} \\
+$H_{AB}$ & sum of the two-site terms across the cut & \hyperref[sec:line]{Sec.~\ref*{sec:line}} & \hyperref[eq:trivial]{Eq., p.~\pageref*{eq:trivial}} \\
+$r$ & dyadic length scale; side of the cubes at that scale & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[def:shells]{Def., p.~\pageref*{def:shells}} \\
+$Q$, $Q'$ & cubes of side $r$ in $A$ and in $B$ & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[def:cubes]{Def., p.~\pageref*{def:cubes}} \\
+$M_r$ & number of pairs of cubes at scale $r$ & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[def:count]{Def., p.~\pageref*{def:count}} \\
+$n=r^d$ & number of sites of a cube before it is clipped by the walls & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[def:n]{Def., p.~\pageref*{def:n}} \\
+$\lambda_\mu$, $\lambda_\mu^x$ & Hermitian basis of one site; its copy at $x$ & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[def:basis]{Def., p.~\pageref*{def:basis}} \\
+$J=(J_{xy})$ & coupling matrix of one pair of cubes and one pair of basis indices (distinct from the constant $J$) & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[def:matrix]{Def., p.~\pageref*{def:matrix}} \\
+$s_i$, $u_i$, $v_i$ & singular values and vectors of $J_{xy}$ & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[def:matrix]{Def., p.~\pageref*{def:matrix}} \\
+$X_i$, $Y_i$ & collective variables on the two cubes & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[eq:sumsq]{Eq., p.~\pageref*{eq:sumsq}} \\
+$F_r$ & bound for the Frobenius norm of $J_{xy}$ & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[lem:env]{Lem., p.~\pageref*{lem:env}} \\
+$\eta$ & $(2\alpha-d-3)/3$, or $(\alpha-3)/3$ under bounded site strength & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[def:eta]{Def., p.~\pageref*{def:eta}} \\
+$k_r$, $T_r$ & cutoff for the retained modes (the modes $i\le k_r$ are kept); $M_rk_r^2/n$ & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[eq:k]{Eq., p.~\pageref*{eq:k}} \\
+$a_i$ & scale $s_i\sqrt{n/k_r}$ of the pointer & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[def:a]{Def., p.~\pageref*{def:a}} \\
+$h(z)$ & pointer vector in $\ell^2(\Z)$ & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:pointer]{Def., p.~\pageref*{def:pointer}} \\
+$V$ & isometry of a group & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:group]{Def., p.~\pageref*{def:group}} \\
+$x_i(o)$ & value $\sum_xu_i(x)o_x$ of $X_i$ on the basis vector $e_o$ & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:group]{Def., p.~\pageref*{def:group}} \\
+$V'$ & isometry of a later group & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:later]{Def., p.~\pageref*{def:later}} \\
+$Z$ & collection of all record values & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[lem:ent]{Lem., p.~\pageref*{lem:ent}} \\
+$Z_i$ & record of one variable & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[lem:predict]{Lem., p.~\pageref*{lem:predict}} \\
+$z$ & value of a record & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:pointer]{Def., p.~\pageref*{def:pointer}} \\
+$\Psi$, $\psi$ & purification of $\rho$; state after all measurements & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:group]{Def., p.~\pageref*{def:group}} \\
+$\ell_x$ & sensitivity of the records to site $x$ & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[lem:dist]{Lem., p.~\pageref*{lem:dist}} \\
+$e_i$ & error $\norm{(X_i-Z_i/a_i)\psi}$ & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[lem:predict]{Lem., p.~\pageref*{lem:predict}} \\
+$\Phi$, $\sigma_z$, $\rho_z$, $p_z$ & composed channel; product of marginals, state and probability given the records $z$ & \hyperref[sec:proofmain]{Sec.~\ref*{sec:proofmain}} & \hyperref[def:cond]{Def., p.~\pageref*{def:cond}} \\
+$K$ & nearest-neighbour coupling inside a cell & \hyperref[sec:cells]{Sec.~\ref*{sec:cells}} & \hyperref[lem:cell]{Lem., p.~\pageref*{lem:cell}} \\
+$h$ & side of a cell & \hyperref[sec:cells]{Sec.~\ref*{sec:cells}} & \hyperref[lem:cell]{Lem., p.~\pageref*{lem:cell}} \\
+$m$ & dimension of the two vectors of cell averages; number of cells in a cube & \hyperref[sec:cells]{Sec.~\ref*{sec:cells}} & \hyperref[lem:pair]{Lem., p.~\pageref*{lem:pair}} \\
+$X$, $Y$, $U$, $t$ & cell averages, orthogonal sign matrix and coupling strength (in \S\ref{sec:cells} to \S\ref{sec:below}) & \hyperref[sec:cells]{Sec.~\ref*{sec:cells}} & \hyperref[lem:pair]{Lem., p.~\pageref*{lem:pair}} \\
+$W$ & coupling variable $X^{\mathsf T}UY$ & \hyperref[sec:cells]{Sec.~\ref*{sec:cells}} & \hyperref[def:mgf]{Def., p.~\pageref*{def:mgf}} \\
+$P(s)$, $g_X$, $g_Y$ & logarithmic moment generating functions & \hyperref[sec:cells]{Sec.~\ref*{sec:cells}} & \hyperref[def:mgf]{Def., p.~\pageref*{def:mgf}} \\
+$v$ & lower bound $0.99$ for the second moment of a cell & \hyperref[sec:cells]{Sec.~\ref*{sec:cells}} & \hyperref[lem:pair]{Lem., p.~\pageref*{lem:pair}} \\
+$p(K,\theta)$ & probability that no cluster inside an interval of length $2K$ has $2\theta K$ sites & \hyperref[sec:oned]{Sec.~\ref*{sec:oned}} & \hyperref[eq:dgt]{Eq., p.~\pageref*{eq:dgt}} \\
+$C_j$, $K_1$, $K_j$, $\theta_j$ & quantities of the renormalization step ($K_j$ is a block length, not the coupling $K$) & \hyperref[sec:oned]{Sec.~\ref*{sec:oned}} & \hyperref[def:renorm]{Def., p.~\pageref*{def:renorm}} \\
+$R$, $C$, $j$ & length scale on the line, block multiplier and number of renormalization steps & \hyperref[sec:oned]{Sec.~\ref*{sec:oned}} & \hyperref[def:levels]{Def., p.~\pageref*{def:levels}} \\
+$O(\cdot)$, $c$, $C$, $C_1$, $C_0$ & order notation and positive constants that do not depend on $L$ & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:const]{Def., p.~\pageref*{def:const}} \\
+$\norm{\cdot}$, $\tr$ & operator norm; trace & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:info]{Def., p.~\pageref*{def:info}} \\
+$\mathbb{C}^q$ & state space of one site & \hyperref[sec:setting]{Sec.~\ref*{sec:setting}} & \hyperref[def:geometry]{Def., p.~\pageref*{def:geometry}} \\
+$\mu$, $\nu$ & indices of the one-site basis & \hyperref[sec:shells]{Sec.~\ref*{sec:shells}} & \hyperref[def:matrix]{Def., p.~\pageref*{def:matrix}} \\
+$w$ & fractional part of a record value $z=j+w$ & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:pointer]{Def., p.~\pageref*{def:pointer}} \\
+$e_j$ & standard basis of $\ell^2(\mathbb{Z})$ & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:pointer]{Def., p.~\pageref*{def:pointer}} \\
+$e_o$, $o$ & product basis of $A$ and the values of its sites & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:group]{Def., p.~\pageref*{def:group}} \\
+$\phi$, $\delta_i$, $w_x$ & state before a later group and the vectors of its disturbance & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:later]{Def., p.~\pageref*{def:later}} \\
+$\E$ & expectation & \hyperref[sec:meas]{Sec.~\ref*{sec:meas}} & \hyperref[def:exp]{Def., p.~\pageref*{def:exp}} \\
+$\Cov$, $\Var$ & covariance and variance in the indicated state & \hyperref[sec:proofmain]{Sec.~\ref*{sec:proofmain}} & \hyperref[def:var]{Def., p.~\pageref*{def:var}} \\
+$\sigma_x$ & Ising spin $\pm1$ & \hyperref[sec:cells]{Sec.~\ref*{sec:cells}} & \hyperref[lem:cell]{Lem., p.~\pageref*{lem:cell}} \\
+$\beta$, $\lambda$, $\theta_\infty$ & parameters of the long-range percolation on the line & \hyperref[sec:oned]{Sec.~\ref*{sec:oned}} & \hyperref[def:perc]{Def., p.~\pageref*{def:perc}} \\
+$\beta$ (open problem 3) & inverse temperature multiplying $H$ & \hyperref[sec:open]{Sec.~\ref*{sec:open}} & \hyperref[def:temp]{Def., p.~\pageref*{def:temp}} \\
+\end{longtable}

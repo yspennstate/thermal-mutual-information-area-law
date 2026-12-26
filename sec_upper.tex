@@ -1,0 +1,177 @@
+\section{Upper bounds}\label{sec:upper}
+
+The line needs only the variational principle. In higher dimensions the couplings across the cut are sorted by distance, each block of them is cut down to a few collective variables, and these variables are measured weakly. Figure~\ref{fig:proofmap} shows how the statements of this section use one another.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.9\textwidth]{figures/fig_proofmap}
+\caption{The steps of the upper bound for $d\ge2$.}\label{fig:proofmap}
+\end{figure}
+
+\subsection{The line}\label{sec:line}
+Let $d=1$ and let $H_{AB}$ be the sum of the $h_{xy}$ with $x\in A$, $y\in B$. The Gibbs variational principle says that $\tr H\sigma-S(\sigma)$ is smallest at $\sigma=\rho$. Taking $\sigma=\rho_A\otimes\rho_B$ gives
+\begin{equation}\label{eq:trivial}
+ I\le\tr H_{AB}(\rho_A\otimes\rho_B-\rho)\le 2\norm{H_{AB}}.
+\end{equation}
+At most $m$ pairs across the cut have length $m$, so $\norm{H_{AB}}\le J\sum_{m<L}m^{1-\alpha}$. This is bounded for $\alpha>2$ and at most $C\log L$ for $\alpha=2$. Figure~\ref{fig:chain} compares $I$ with $2\norm{H_{AB}}$ in short spin chains.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\textwidth]{figures/fig_chain}
+\caption{Chains of $L$ spins one half with random one-site terms of norm one and random couplings $h_{xy}$ of norm $2|x-y|^{-\alpha}$, computed by exact diagonalisation: the mutual information between the two halves (median and largest of six samples) and the largest of the bounds $2\norm{H_{AB}}$.}\label{fig:chain}
+\end{figure}
+
+From now on $d\ge2$.
+
+\subsection{Shells}\label{sec:shells}
+\phantomsection\label{def:shells}The scales and the matrices are pictured in Figures~\ref{fig:scales} and~\ref{fig:spectrum}. For dyadic $r=1,2,4,\dots<L$ consider the pairs $x\in A$, $y\in B$ with $r\le|x-y|<2r$. Cut $A$ and $B$ into cubes of side $r$, clipped at the walls. \phantomsection\label{def:cubes}Such a pair lies in cubes $Q\subset A$, $Q'\subset B$ that are within distance $2r$ of each other and of the cut, so there are at most \phantomsection\label{def:count}$M_r=C_1b/r^{d-1}$ pairs of cubes $(Q,Q')$, where $C_1$ depends only on $d$, and each cube has boundedly many partners. \phantomsection\label{def:basis}Fix, once for each $q$, a basis $\lambda_1,\dots,\lambda_{q^2}$ of the Hermitian matrices on $\mathbb{C}^q$ that is orthonormal for $\tr(ab)$, so that $\norm{\lambda_\mu}\le1$, and write $\lambda_\mu^x$ for $\lambda_\mu$ acting at $x$. \phantomsection\label{def:matrix}Expanding $h_{xy}$ in this basis, the part of $H_{AB}$ belonging to $(Q,Q')$ and to the basis pair $(\mu,\nu)$ is
+\[
+ \sum_{x\in Q,\,y\in Q'}J_{xy}\,\lambda_\mu^x\lambda_\nu^y,
+\]
+where $J=(J_{xy})$ is a real matrix supported on the shell with $|J_{xy}|\le q\norm{h_{xy}}\le C|x-y|^{-\alpha}$. Write its singular value decomposition $J=\sum_i s_iu_iv_i^{\mathsf T}$ with $s_1\ge s_2\ge\dots>0$ and set
+\[
+ X_i=\sum_{x\in Q}u_i(x)\lambda_\mu^x,\qquad Y_i=\sum_{y\in Q'}v_i(y)\lambda_\nu^y .
+\]
+\phantomsection\label{def:n}The $X_i$ commute with each other, the $Y_i$ commute with each other and with the $X_i$, and with $n=r^d$
+\begin{equation}\label{eq:sumsq}
+ \sum_iX_i^2\le n,\qquad\sum_iY_i^2\le n,
+\end{equation}
+because $(u_i)$ and $(v_i)$ are orthonormal and the operators $\lambda_\mu^x$, $x\in Q$, commute.
+
+\begin{lemma}[Envelopes]\label{lem:env}
+Suppose $\alpha\ge d$. Then $\norm{J}_{\rm op}\le C_0$ and $\norm{J}_{\rm F}\le F_r$ with $F_r=Cr^{d-\alpha}$. Suppose instead that the site strength is bounded. Then $\norm{J}_{\rm op}\le C_0$ and $\norm{J}_{\rm F}\le F_r$ with $F_r=Cr^{(d-\alpha)/2}$.
+\end{lemma}
+\begin{proof}
+The operator norm is at most the largest absolute row or column sum. In the first case such a sum is at most $Cr^d r^{-\alpha}$, and $\norm{J}_{\rm F}^2\le n^2\max|J_{xy}|^2\le Cr^{2d-2\alpha}$. In the second case the row and column sums are at most $C g$, and $\norm{J}_{\rm F}^2\le \max|J_{xy}|\cdot\sum|J_{xy}|\le Cr^{-\alpha}\cdot n$.
+\end{proof}
+
+Set
+\begin{equation}\label{eq:k}
+ k_r=(nF_r)^{2/3}=C'r^{d-1-\eta},\qquad T_r=\frac{M_rk_r^2}{n}=C''\,b\,r^{-1-2\eta},
+\end{equation}
+\phantomsection\label{def:eta}where $\eta=(2\alpha-d-3)/3$ in the first case of Lemma~\ref{lem:env} and $\eta=(\alpha-3)/3$ in the second. We assume $\eta>-1/2$, so that $T_r$ decays geometrically in the dyadic scale. Figure~\ref{fig:balance} shows where the choice of $k_r$ comes from. Note that
+\begin{equation}\label{eq:Mk}
+ M_rk_r\le C\,b\,r^{-\eta}.
+\end{equation}
+Keep the modes $i\le k_r$. Since $s_i^2\le F_r^2/i$, the discarded part $\sum_{i>k_r}s_iX_iY_i$ has coefficient matrix of operator norm at most $F_r/\sqrt{k_r}$, and jointly diagonalising the $\lambda_\mu^x$ and the $\lambda_\nu^y$ shows that
+\begin{equation}\label{eq:resid}
+ \Bigl\lVert\sum_{i>k_r}s_iX_iY_i\Bigr\rVert\le nF_r/\sqrt{k_r}=k_r .
+\end{equation}
+\phantomsection\label{def:a}All sums over $i$ below run over the retained modes, and $a_i=s_i\sqrt{n/k_r}$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.95\textwidth]{figures/fig_balance}
+\caption{Left: for one matrix in $d=2$ with $r=64$ and $\alpha=5/2$, the number $k$ of retained modes is paid in the entropy of the records and the discarded part costs $nF/\sqrt k$; the two balance at $k=(nF)^{2/3}$. Right: the resulting cost $r^{-\eta}$ of one dyadic scale per unit area of the cut, which decays above $\alpha=5/2$, stays constant at $5/2$ and grows below it.}\label{fig:balance}
+\end{figure}
+
+\begin{proposition}\label{prop:main}
+Under the assumptions of either case of Lemma~\ref{lem:env}, with $\eta>-1/2$,
+\[
+ I\le C\,g\,b+C\,b\sum_{r<L,\ r\ \text{dyadic}}r^{-\eta}.
+\]
+\end{proposition}
+
+\subsection{The measurement}\label{sec:meas}
+\phantomsection\label{def:pointer}For real $z=j+w$ with $j\in\Z$ and $0\le w<1$ define the unit vector of $\ell^2(\Z)$
+\[
+ h(z)=\cos(\pi w/2)\,e_j+\sin(\pi w/2)\,e_{j+1}.
+\]
+It is $\pi/2$-Lipschitz in $z$ (Figure~\ref{fig:pointer}). Measuring its index gives an integer $Z$ with $|Z-z|\le1$ and $\E Z^2\le 4z^2$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.8\textwidth]{figures/fig_pointer}
+\caption{Left: the squared amplitudes of the pointer $h(z)$ on the integers $-2,\dots,2$. Right: against $x=(\E Z^2)^{1/2}$, the entropy of the recorded integer when $z$ is Gaussian or equals $\pm a$ with equal probabilities, the largest entropy of any integer variable with that second moment, and the bound $(1+\sqrt2)x$ used in Lemma~\ref{lem:ent}.}\label{fig:pointer}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:group}A \emph{group} consists of all matrices at one scale $r$ with one $A$-side basis index $\mu$, for all pairs $(Q,Q')$ and all $\nu$. The operators $X_i$ of a group are all functions of the commuting family $(\lambda_\mu^x)_{x\in A}$. Let $(e_o)$ be a common eigenbasis, a product basis of $(\mathbb{C}^q)^{A}$, with $\lambda_\mu^xe_o=o_xe_o$, and put $x_i(o)=\sum_xu_i(x)o_x$. The isometry of the group is
+\[
+ V e_o=e_o\otimes\bigotimes_{i}h\bigl(a_ix_i(o)\bigr),
+\]
+one new record register for each retained mode. The groups are applied in increasing order of $r$, to a purification $\Psi$ of $\rho$; $B$ is never touched. Call $\psi$ the final vector. Ignoring the records, one group acts on states of $A$ as a Schur multiplier with unit diagonal in the basis $(e_o)$, hence as a unital channel.
+
+\begin{lemma}[Entropy of the records]\label{lem:ent}
+Let $Z$ be the collection of all record values in $\psi$. Then $H(Z)\le C\sum_rM_rk_r$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{def:exp}An integer random variable with $\E Z^2=t^2$ has entropy at most $(1+\sqrt2)\,t$. For $t>0$ compare its law with the one proportional to $\theta^{|j|}$, $\theta=t^2/(1+t^2)$, whose normalising sum is $1+2t^2$. Since $\E|Z|\le\E Z^2$, this gives $H(Z)\le\log(1+2t^2)+t^2\log(1+t^{-2})$, and $\log(1+u^2)\le u$ for $u\ge0$. For $t=0$ the variable vanishes. A record, once written, is not changed again, so its law is given by the state just before its group, and $\E Z_i^2\le 4a_i^2\langle X_i^2\rangle$ in that state. By subadditivity, then Cauchy--Schwarz with $\sum_is_i^2\le F_r^2$ and \eqref{eq:sumsq}, the records of one matrix cost at most
+\[
+ C\sum_ia_i\langle X_i^2\rangle^{1/2}\le C\sqrt{n/k_r}\,F_r\sqrt n=CnF_r/\sqrt{k_r}=Ck_r .
+\]
+There are at most $CM_r$ matrices at scale $r$.
+\end{proof}
+
+\begin{lemma}[Disturbance]\label{lem:dist}
+Let $V$ be the isometry of a group and $\ell_x=\sum_ia_i^2u_i(x)^2$, the sum over all its modes. Then
+\begin{enumerate}[label=(\roman*)]
+\item $\sum_x\ell_x\le C\,T_r$;
+\item for every operator $D$ on a single site $x\in A$ with $\norm D\le1$, $\norm{(D\otimes1)V-VD}\le C\sqrt{\ell_x}$;
+\item for every Hermitian $h$ supported on a set $S$ of at most two sites, $\norm{V^*(h\otimes1)V-h}\le C\norm h\sum_{x\in S\cap A}\ell_x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The $u_i$ are unit vectors, so $\sum_x\ell_x$ is the sum of all $a_i^2$, at most $CM_r nF_r^2/k_r$, and $nF_r^2/k_r=k_r^2/n$ because $k_r^3=n^2F_r^2$.
+
+For two labels $o,o'$ that differ only on a set $S$, the Lipschitz bound, the inequality $\norm{\otimes h_i-\otimes h'_i}^2\le\sum\norm{h_i-h'_i}^2$ for unit vectors with nonnegative entries, and $|o_x|\le1$ give
+\begin{equation}\label{eq:lip}
+ \Bigl\lVert\bigotimes_ih(a_ix_i(o))-\bigotimes_ih(a_ix_i(o'))\Bigr\rVert^2\le C_{|S|}\sum_{x\in S}\ell_x .
+\end{equation}
+(ii) Expand $D$ in the at most $q^2$ matrix units of the basis at $x$. For one unit, $(D\otimes1)V-VD$ maps $e_o$ to a multiple of $e_{o'}\otimes(h(o)-h(o'))$, where $h(o)$ is the product vector and $o'$ differs from $o$ at $x$ only. Different $e_o$ have orthogonal images, so the norm is the largest one, bounded by \eqref{eq:lip}.
+
+(iii) Expand $h$ in matrix units on $S\cap A$ with coefficients acting on the other sites. The operator $V^*(E\otimes1)V$ multiplies the entry $e_o\mapsto e_{o'}$ of the unit $E$ by $\langle h(o'),h(o)\rangle=1-\tfrac12\norm{h(o)-h(o')}^2$. The difference from $E$ is a weighted partial permutation whose weights are bounded by \eqref{eq:lip}.
+\end{proof}
+
+Note that (iii) is quadratic in the change of the pointer, while (ii) is linear.
+
+\begin{lemma}[The records predict the variables]\label{lem:predict}
+Let $X_i$ be a retained variable of a group at scale $r$ and $Z_i$ its record. Put $e_i=\norm{(X_i-Z_i/a_i)\psi}$. Then, summing over the modes of that group, $\sum_is_i^2e_i^2\le C\,T_r$.
+\end{lemma}
+\begin{proof}
+Just after its own group, $e_i\le1/a_i$, since $|x_i(o)-z/a_i|\le 1/a_i$ on the support of $h(a_ix_i(o))$. The initial value of $\sum s_i^2e_i^2$ is therefore at most $\sum s_i^2/a_i^2=\sum k_r/n\le CM_rk_r^2/n=CT_r$, there being at most $k_r$ modes per matrix.
+
+\phantomsection\label{def:later}Let $V'$ be a later group, at a scale $r'\ge r$, and $\phi$ the vector before it. The operator $Z_i$ commutes with $V'$, so
+\[
+ (X_i-Z_i/a_i)V'\phi=V'(X_i-Z_i/a_i)\phi+(X_iV'-V'X_i)\phi .
+\]
+The last term equals $\delta_i=\sum_xu_i(x)w_x$ with $w_x=(\lambda^x_\mu V'-V'\lambda_\mu^x)\phi$, and $\norm{w_x}^2\le C\ell'_x$ by Lemma~\ref{lem:dist}(ii). For one matrix the $u_i$ are orthonormal, so $\sum_i\norm{\delta_i}^2\le\sum_{x\in Q}\norm{w_x}^2$. Each site lies in boundedly many of the cubes of the matrices in the earlier group, and $s_i\le C_0$. By Lemma~\ref{lem:dist}(i) the later group therefore adds at most $C\sqrt{T_{r'}}$ to $(\sum s_i^2e_i^2)^{1/2}$. There are at most $q^2$ groups per scale and $\sqrt{T_{r'}}$ decays geometrically, so all later groups together add at most $C\sqrt{T_r}$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:main}}\label{sec:proofmain}
+\phantomsection\label{def:cond}Let $p_z$ be the probability of the record value $z$ in $\psi$ and $\rho_z$ the state of $AB$ conditioned on it. Then $\sum_zp_z\rho_z$ is the image $\Phi\rho$ of $\rho$ under the composed channel. Let $\sigma_z=\rho_{z,A}\otimes\rho_{z,B}$. The variational principle gives $\tr H\sigma_z-S(\sigma_z)\ge\tr H\rho-S(\rho)$ for each $z$. Because $\Phi$ is unital and acts on $A$ only,
+\[
+ S(\rho_A)\le S(\Phi\rho_A)\le\sum_zp_zS(\rho_{z,A})+H(Z),\qquad S(\rho_B)\le\sum_zp_zS(\rho_{z,B})+H(Z).
+\]
+Adding and using the variational principle,
+\begin{equation}\label{eq:split}
+ I\le 2H(Z)+\sum_zp_z\tr H(\sigma_z-\rho_z)+\tr H(\Phi\rho-\rho).
+\end{equation}
+The first term is bounded by Lemma~\ref{lem:ent} and \eqref{eq:Mk}.
+
+\emph{The third term} is the energy put into the system by the measurement. Telescoping over the groups and applying Lemma~\ref{lem:dist}(iii) to each term of $H$, one group changes the energy by at most $C\sum_x\ell_x\sum_{S\ni x}\norm{h_S}\le Cg\sum_x\ell_x\le CgT_r$. Since $\sum_rT_r\le Cb$, the third term is at most $Cgb$.
+
+\emph{The second term.} The states $\sigma_z$ and $\rho_z$ have the same marginals, so only $H_{AB}$ contributes. The discarded modes cost at most $2k_r$ per matrix by \eqref{eq:resid}, in total $C\sum_rM_rk_r$. \phantomsection\label{def:var}A retained mode contributes $-s_i\Cov_{\rho_z}(X_i,Y_i)$, and
+\[
+ |\Cov_{\rho_z}(X_i,Y_i)|\le\Var_{\rho_z}(X_i)^{1/2}\,\langle Y_i^2\rangle_z^{1/2},\qquad
+ \sum_zp_z\Var_{\rho_z}(X_i)\le e_i^2,
+\]
+the last because $z_i/a_i$ is a number once $z$ is fixed. By Cauchy--Schwarz over modes and records, Lemma~\ref{lem:predict} and \eqref{eq:sumsq}, the retained modes of one group contribute at most
+\[
+ (C\,T_r)^{1/2}(CM_rn)^{1/2}=C\,(M_r^2k_r^2)^{1/2}=C\,M_rk_r .
+\]
+Summing the three terms proves the proposition. \qed
+
+\subsection{Proof of the upper bounds}\label{sec:proofupper}
+The line was treated in Section~\ref{sec:line}. Let $d=2$ or $3$ and $\alpha\ge(d+3)/2$. Then $\alpha\ge d$, so the first case of Lemma~\ref{lem:env} applies with $\eta=(2\alpha-d-3)/3\ge0$. Here $g$ is bounded if $\alpha>d$, and $g\le C\log L$ if $\alpha=d$, which happens only for $d=3$ at the threshold. Proposition~\ref{prop:main} gives $Cb$ for $\eta>0$ and $Cb\log L$ for $\eta=0$. For Theorem~\ref{thm:bounded} with $d\ge4$ use the second case, $\eta=(\alpha-3)/3$. For $d=2,3$ it is contained in what was just proved. For Theorem~\ref{thm:plane} we have $\alpha\ge d=2$ and $\eta=(2\alpha-5)/3\in[-1/3,0)$, so the sum is at most $CL^{-\eta}$ and $I\le Cgb+CL^{1-\eta}=CgL+CL^{(8-2\alpha)/3}$. Here $g\le C$ if $\alpha>2$, and $g\le C\log L$ if $\alpha=2$, in which case $gL$ is still at most a multiple of $L^{4/3}$.\qed
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\textwidth]{figures/fig_scales}
+\caption{The dyadic shells. Left: pairs across the cut at distance in $[r,2r)$ join neighbouring cubes of side $r$. Right: the quantity $(T_r/b)^{1/2}$ of~\eqref{eq:k} for $\eta=0$. The groups are measured from left to right; a group disturbs the variables measured before it, and what the later groups add is a convergent series.}\label{fig:scales}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\textwidth]{figures/fig_spectrum}
+\caption{Numerical illustration of Lemma~\ref{lem:env} in $d=2$: singular values of the shell coupling matrix between two adjacent squares of side $r$, with $|J_{xy}|=|x-y|^{-5/2}$ on $r\le|x-y|<2r$. Left: the spectrum divided by $F=\norm{J}_{\rm F}$ for random signs of $J_{xy}$ (solid) and for positive entries (dotted), and the bound $i^{-1/2}$. Right: the number of retained modes $k=(nF)^{2/3}$ against $r$.}\label{fig:spectrum}
+\end{figure}

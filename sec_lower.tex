@@ -1,0 +1,109 @@
+\section{Lower bounds}\label{sec:lower}
+
+All examples in this section are classical Ising systems with zero field, $q=2$ and $\sigma_x\in\{-1,1\}$. The Gibbs state is diagonal, and $I$ is the mutual information of the spin configurations on the two sides under the weight $e^{-H}/\tr e^{-H}$. Each example is a disjoint union of pairs of boxes, one box in $A$ and one in $B$, with no interaction between different pairs, so that $I$ is the sum of the mutual informations of the pairs.
+
+\subsection{Ordered cells}\label{sec:cells}
+\begin{lemma}\label{lem:cell}
+There is a number $K$ such that for every $h\ge1$ the free square of side $h$ in $\Z^2$ with weight $\exp\bigl(K\sum_{\text{neighbours}}\sigma_x\sigma_y\bigr)$ has average spin $X=h^{-2}\sum\sigma_x$ with $\E X^2\ge 0.99$.
+\end{lemma}
+\begin{proof}
+In the random-cluster representation with two colours, a bond is open with conditional probability at least $p/(2-p)=\tanh K$ given the other bonds, where $p=1-e^{-2K}$, and $\E\sigma_x\sigma_y$ is the probability that $x$ and $y$ are connected~\cite{FK,Grimmett}. The open bonds therefore dominate independent bond percolation with density $\tanh K$. In that percolation, if $x\ne y$ are not connected, there is a simple circuit of closed dual bonds that separates them, where the exterior face counts as a dual vertex. A circuit of length $l$ that avoids the exterior face surrounds $x$ or $y$ and crosses the horizontal ray from that point within distance $l$; there are at most $C\,l\,3^l$ of them. A circuit through the exterior face with $l<h$ cuts off a region within distance $l+1$ of its first bond that contains $x$ or $y$; again there are at most $C\,l\,3^l$. There are at most $4h\,3^l$ such circuits with $l\ge h$. Since the sums $\sum_{l\ge2}l\,(3(1-\tanh K))^l$ and $h\sum_{l\ge h}(3(1-\tanh K))^l$ tend to zero as $K\to\infty$, uniformly in $h$, the probability that $x$ and $y$ are not connected is at most $0.01$ for $K$ large. Averaging over $x,y$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:pair}
+Let $m$ be a power of two and let $X,Y\in[-1,1]^m$ be independent, with independent symmetric coordinates satisfying $\E X_c^2,\E Y_c^2\ge v=0.99$. Let $U$ be an orthogonal $m\times m$ matrix with entries $\pm m^{-1/2}$, let $t=1/4$, and let $(X,Y)$ have the law tilted by $\exp(t\,X^{\mathsf T}UY)$. Then the mutual information of $X$ and $Y$ under the tilted law is at least $0.01\,m$.
+\end{lemma}
+\begin{proof}
+Such $U$ are obtained as tensor powers of the normalised $2\times2$ Hadamard matrix. \phantomsection\label{def:mgf}Let $W=X^{\mathsf T}UY$, $P(s)=\log\E e^{sW}$ and $g_X(s)=\log\E_Ye^{sW}$, and define $g_Y$ likewise. Put $z=U^{\mathsf T}X$, so that $W=\sum_jz_jY_j$. Symmetry, $\cosh u\le e^{u^2/2}$ and the orthogonality of $U$ give $g_X(s)\le ms^2/2$, hence $P(s)\le ms^2/2$. In the other direction, by Jensen's inequality twice and $\log\cosh u\ge u^2/2-u^4/12$,
+\[
+ P(t)\ge\E\,g_X(t)\ge\sum_j\E\Bigl(\frac{t^2z_j^2Y_j^2}{2}-\frac{t^4z_j^4Y_j^4}{12}\Bigr)\ge m\Bigl(\frac{t^2v^2}{2}-\frac{t^4}{4}\Bigr),
+\]
+because $\E z_j^2\ge v$ and $\E z_j^4\le3$. The density of the tilted law with respect to the product of its marginals is $\exp(tW+P-g_X-g_Y)$, all taken at $t$. Therefore
+\[
+ I=tP'(t)+P(t)-\E_t\bigl(g_X+g_Y\bigr),
+\]
+where $\E_t$ is the tilted expectation. Convexity of $P$ gives $tP'(t)\ge 2\bigl(P(t)-P(t/2)\bigr)$, and $g_X,g_Y\le mt^2/2$. Hence
+\[
+ I\ge 3P(t)-2P(t/2)-mt^2\ge m\,t^2\Bigl(\frac{3v^2}{2}-\frac54-\frac{3t^2}{4}\Bigr)\ge 0.01\,m.\qedhere
+\]
+\end{proof}
+
+Figure~\ref{fig:pair} shows the exact value of $I$ for $X,Y$ uniform on $\{-1,1\}^m$ and Figure~\ref{fig:cells} the two ingredients of the construction.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\textwidth]{figures/fig_pair}
+\caption{Lemma~\ref{lem:pair} computed exactly for $v=1$. Left: the mutual information grows linearly in the number $m$ of variables, above the line $0.01\,m$. Right: $I/m$ against the coupling $t$.}\label{fig:pair}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\textwidth]{figures/fig_cells}
+\caption{Left: a box of side $r=16$ in two dimensions cut into cells of side $h=4$, with a configuration sampled at low temperature; each cell is almost uniformly aligned. Middle: the signs of the Hadamard matrix that couples the $m=16$ cells of one box to those of the opposite box. Right: $\E X^2$ of one free square of side $h$ against the coupling $K$, computed by a transfer matrix; the dashed line marks $0.99$.}\label{fig:cells}
+\end{figure}
+
+\subsection{Dimensions two and higher}\label{sec:packing}
+Let $d\ge2$, $r=4^j\le L/4$ and $h=2^j=r^{1/2}$. Call $L/2-x_1$ the depth of a site of $A$ and $x_1-L/2-1$ the depth of a site of $B$. In each half take the slab of sites of depth between $r$ and $2r-1$, and cut it into cubes of side $r$, $\lfloor L/r\rfloor$ of them in each transverse direction. Opposite cubes form a pair. Slabs of different scales are disjoint. Each cube is a union of $m=r^{d-1}$ squares of side $h$, parallel to a fixed coordinate plane; these are the cells, each of $r$ spins. Inside a cell the spins have the nearest-neighbour coupling $K$ of Lemma~\ref{lem:cell}. Between the two cubes of a pair add $-t\,X^{\mathsf T}UY$, where $X$ and $Y$ collect the cell averages. All other spins are free (Figure~\ref{fig:packing}). Every pair of spins across the cut in these cubes has coupling of magnitude
+\[
+ \frac{t}{r^2\sqrt m}=t\,r^{-(d+3)/2},
+\]
+and its distance is at most $4r$. So \eqref{eq:decay} holds with $\alpha=(d+3)/2$ and a suitable $J$. A spin has at most $r^d$ partners across the cut, so the sum of the norms at one site is at most $C(1+r^{(d-3)/2})$, which is bounded for $d\le3$.
+
+By Lemmas~\ref{lem:cell} and \ref{lem:pair} each pair of cubes has mutual information at least $0.01\,r^{d-1}$. There are at least $(L/2r)^{d-1}$ pairs at scale $r$, so each scale contributes at least $c\,b$, and the sum over $j$ gives $I\ge c\,b\log L$. This proves Theorem~\ref{thm:thresholds}(iii) for $d=2,3$, Theorem~\ref{thm:bounded} for $d=2,3$, and the failure claimed for $d\ge4$ in Remark~\ref{rem:highd}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.52\textwidth]{figures/fig_packing}
+\caption{The example in two dimensions, three scales, drawn schematically with sides $2,4,8$ (the proof uses $r=4^j$). The slab at distance $r$ to $2r$ from the cut on each side carries boxes of side $r$; boxes of the same colour facing each other are coupled. Each scale gives about $L$ units of information.}\label{fig:packing}
+\end{figure}
+
+\begin{remark}[Higher dimensions]\label{rem:highd}
+For $d\ge4$ the sum of the norms at one site in this construction grows with $r$, which \eqref{eq:decay} permits. So the area law fails for $\alpha\le(d+3)/2$, while it holds for $\alpha>d$ by Proposition~\ref{prop:main}. Under bounded site strength take instead $L^{d-3}$ independent copies of the three-dimensional example, one in each three-dimensional slice containing the first coordinate direction. They satisfy \eqref{eq:decay} with $\alpha=3$, have bounded site strength, and give $I\ge c\,b\log L$. This completes Theorem~\ref{thm:bounded}.
+\end{remark}
+
+\subsection{Below the threshold in the plane}\label{sec:below}
+Let $d=2$, $2\le\alpha<5/2$, let $r=4^j$ be the largest such number at most $L/4$, and take the same geometry with cells of side $h$, a power of two within a factor two of $r^{(\alpha-1)/3}$. Then $h\le r$ for large $r$, and $h$ divides $r$. There are $m=r^2/h^2$ cells of $h^2$ spins, and each coupling across the cut is
+\[
+ \frac{t}{h^4\sqrt m}=\frac{t}{r h^3}\le C\,r^{-\alpha}.
+\]
+The sum of the norms at one site is at most $4K+C r^{2-\alpha}$, which is bounded. By Lemmas~\ref{lem:cell} and \ref{lem:pair} a pair of cubes has mutual information at least $0.01\,r^2/h^2$, and there are at least $L/2r$ pairs, so
+\[
+ I\ge c\,\frac{L}{r}\cdot\frac{r^2}{h^2}\ge c\,L\,r^{(5-2\alpha)/3}\ge c\,L^{(8-2\alpha)/3}.
+\]
+Together with Section~\ref{sec:proofupper} this proves Theorem~\ref{thm:plane}. Figure~\ref{fig:below} shows how the cell size sets the exponent.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\textwidth]{figures/fig_below}
+\caption{Below the threshold in $d=2$. Left: the quantity $r/h^2$, to which the lower bound on the information per unit length of the cut from one scale $r$ is proportional, for cells of side $h$ that respect $t/(rh^3)\le r^{-\alpha}$; its growth is $r^{(5-2\alpha)/3}$. Right: the resulting exponent $(8-2\alpha)/3$ between the area law $1$ and the value $4/3$ at $\alpha=2$.}\label{fig:below}
+\end{figure}
+
+\subsection{The line}\label{sec:oned}
+In $d=1$ there is no transverse direction in which to place cells, and the two-dimensional cells are replaced by long intervals ordered by their own long-range interaction. We use the following renormalisation inequality of Duminil-Copin, Garban and Tassion~\cite[Lemma~2]{DGT}. \phantomsection\label{def:perc}Consider independent bond percolation on $\Z$ with a bond $\{i,j\}$ open with probability $1-\exp(-\beta/|i-j|^2)$ if $|i-j|\ge2$ and $1-e^{-\lambda}$ if $|i-j|=1$. Let $p(K,\theta)$ be the probability that no cluster of the bonds inside an interval of length $2K$ has at least $2\theta K$ sites. If $\beta>1$, $\theta_\infty\in(3/4,1)$ and $\theta_\infty^2\beta>1$, there is $C_0$ such that for all $\lambda>0$, $\theta\ge\theta_\infty$ and integers $C\ge C_0$, $K\ge2$,
+\begin{equation}\label{eq:dgt}
+ p\bigl(CK,\theta-C_0/C\bigr)\le\tfrac1{100}\,p(K,\theta)+2C^2\,p(K,\theta)^2 .
+\end{equation}
+We take $\beta=4$ and $\theta_\infty=0.8$.
+
+\begin{lemma}\label{lem:interval}
+There is $\lambda$ such that for every large integer $R$, with probability at least $1/2$, some cluster inside an interval of length $2R$ has at least $R$ sites.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{def:renorm}Let $C_j=A(j+10)^2$ with an integer $A$ so large that $C_j\ge C_0$ and $\sum_jC_0/C_j<0.04$. Put $K_1=C_1$, $K_{j+1}=C_{j+1}K_j$, $\theta_1=0.95$ and $\theta_{j+1}=\theta_j-C_0/C_{j+1}$, so that $\theta_j\ge0.91$. Choose $\lambda$ so large that all nearest-neighbour bonds of an interval of length $2K_1$ are open except with probability at most $10^{-3}C_1^{-2}$; then $p_1\le10^{-3}C_1^{-2}$, where $p_j=p(K_j,\theta_j)$. Since $C_{j+1}\le 2C_j$, \eqref{eq:dgt} shows by induction that $C_j^2p_j\le10^{-3}$: the next value is at most $0.04$ times the old one plus $32$ times its square.
+
+Fix an integer $C_\ast>\max(10,20C_0)$. \phantomsection\label{def:levels}For large $R$ let $j$ be the largest index with $C_\ast K_j\le R$ and let $C=\lfloor R/K_j\rfloor$, which lies in $[C_\ast,C_\ast C_{j+1}]$. One application of \eqref{eq:dgt} gives $p(CK_j,\theta_j-C_0/C)\le\tfrac1{100}p_j+2C^2p_j^2$, which tends to zero. The interval of length $2CK_j\ge 1.8R$ therefore has, with probability close to one, a cluster of at least $2(\theta_j-C_0/C)CK_j\ge R$ sites.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thresholds}(iii) for $d=1$]
+Give the pair $\{i,j\}$ the ferromagnetic coupling whose hyperbolic tangent is its percolation probability above. It is $O(|i-j|^{-2})$. By the random-cluster comparison used in Lemma~\ref{lem:cell}, the free Ising interval of length $2R$ has average spin $X$ with $\E X^2\ge\tfrac12\cdot\tfrac14=\tfrac18$. For each dyadic $R\le L/8$ large enough take the interval of sites of depth $2R$ to $4R-1$ on each side, with the couplings above, and add $-tXY$ with $t=1$, where $X$ and $Y$ are the two averages. Each coupling across the cut is $-t/(4R^2)$ and the distances are at most $8R$. By symmetry $X$ and $Y$ have mean zero under the coupled law. Under the uncoupled law $u=XY$ is symmetric and $|u|\le1$, so
+\[
+ \E_t\,XY=\frac{\E\,u\sinh(tu)}{\E\,e^{tu}}\ge t\,e^{-t}\,\E X^2\,\E Y^2\ge\frac{t}{64\,e^{t}} .
+\]
+Pinsker's inequality gives $I(X;Y)\ge\frac12(\E_tXY)^2$, a positive constant. The intervals of different scales are disjoint and there are of order $\log L$ scales (Figure~\ref{fig:oned}). The couplings are $O(|i-j|^{-2})$ inside an interval and $O(R^{-2})$ between $2R$ sites and their mirror images, so the site strength is bounded and the same example gives Theorem~\ref{thm:bounded} for $d=1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.88\textwidth]{figures/fig_oned}
+\caption{Top: the example on the line. The intervals at distance $2R$ to $4R$ from the cut are coupled in mirror pairs. Bottom: the exact mutual information of one mirrored pair of intervals, computed by enumerating the spin configurations for $\beta=4$, $\lambda=3$ and $t=1$. This is a finite illustration; the proof takes $\lambda$ large.}\label{fig:oned}
+\end{figure}
