@@ -1,5 +1,7 @@
 # Sharp exponents for the thermal area law with power-law interactions, without clustering
 
+[Paper (PDF)](main.pdf)
+
 Yitzchak Shmalo
 
 Zenodo: https://doi.org/10.5281/zenodo.25651492
